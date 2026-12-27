@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0C10" />
+  <meta name="description" content="Pedro & Júlia — Retrospectiva 2026, de muitas que virão. Coloque o fone de ouvido e abra seu presente." />
+
+  <!-- Favicon personalizado P&J -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Open Graph / WhatsApp / Prévia de link compartilhado -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://asahi-02.github.io/Retrospectiva-pedro-e-julia/" />
+  <meta property="og:title" content="Pedro & Júlia — Retrospectiva 2026" />
+  <meta property="og:description" content="De muitas que virão. Coloque o fone de ouvido e abra o nosso presente de 2026." />
+  <meta property="og:image" content="https://asahi-02.github.io/Retrospectiva-pedro-e-julia/assets/fotos/00-capa.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pedro & Júlia — Retrospectiva 2026" />
+  <meta name="twitter:description" content="Nossa retrospectiva de 2026 — de muitas que virão." />
+  <meta name="twitter:image" content="https://asahi-02.github.io/Retrospectiva-pedro-e-julia/assets/fotos/00-capa.jpg" />
+
+  <title>Pedro &amp; Júlia — Retrospectiva 2026</title>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) + Plus Jakarta Sans (Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       0. TELA DE ABERTURA ("PRESENTE" COM FONE DE OUVIDO)
+       ======================================================================= -->
+  <div class="gift-intro" id="giftIntro" role="dialog" aria-modal="true" aria-labelledby="giftIntroTitle">
+    <div class="gift-intro-card">
+      <div class="gift-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 12 20 22 4 22 4 12"></polyline>
+          <rect x="2" y="7" width="20" height="5" rx="1"></rect>
+          <line x1="12" y1="22" x2="12" y2="7"></line>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"></path>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"></path>
+        </svg>
+      </div>
+      <span class="gift-eyebrow">Um presente feito por Pedro</span>
+      <h2 id="giftIntroTitle" class="gift-title">Para você, <em>Júlia</em></h2>
+      <p class="gift-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path>
+          <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"></path>
+        </svg>
+        <span>Coloque o fone de ouvido para viver a retrospectiva com trilha sonora</span>
+      </p>
+      <button type="button" class="btn-primary gift-open-btn" id="openGiftBtn">
+        <span>Abrir meu presente</span>
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </button>
+      <button type="button" class="gift-silent-btn" id="openGiftSilentBtn">
+        Abrir sem música por enquanto
+      </button>
+    </div>
+  </div>
+
+  <!-- Barra sutil de progresso de leitura no topo -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Partículas sutis flutuando ao fundo -->
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Camada para a explosão de corações/partículas do botão "Enviar um abraço" -->
+  <canvas id="burstCanvas" class="burst-canvas" aria-hidden="true"></canvas>
+
+  <!-- Brilhos atmosféricos de fundo (Lilás da Júlia + Verde Esmeralda do Pedro) -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-lilac"></span>
+    <span class="orb orb-emerald"></span>
+  </div>
+
+  <!-- =======================================================================
+       1. CAPA (HERO SECTION)
+       ======================================================================= -->
+  <header class="hero" id="capa">
+    <div class="container hero-inner">
+      <div class="hero-content reveal">
+        <div class="eyebrow-pill">
+          <span class="dot dot-emerald" aria-hidden="true"></span>
+          <span>Edição Especial • 2026</span>
+          <span class="dot dot-lilac" aria-hidden="true"></span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="name-pedro">Pedro</span>
+          <span class="ampersand" aria-hidden="true">&amp;</span>
+          <span class="sr-only"> e </span>
+          <span class="name-julia">Júlia</span>
+        </h1>
+
+        <p class="hero-subtitle">Retrospectiva 2026 — de muitas que virão</p>
+
+        <!-- Legenda de cores do casal -->
+        <div class="palette-signature" aria-label="Cores do casal: verde esmeralda do Pedro e lilás claro da Júlia">
+          <span class="sig-item"><i class="swatch swatch-emerald"></i>Pedro</span>
+          <span class="sig-divider" aria-hidden="true">×</span>
+          <span class="sig-item"><i class="swatch swatch-lilac"></i>Júlia</span>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" id="startStoryBtn">
+            <span>Começar nossa história</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"></path>
+              <path d="m19 12-7 7-7-7"></path>
+            </svg>
+          </button>
+
+          <label class="music-autoplay-toggle" title="Iniciar a música automaticamente ao começar">
+            <input type="checkbox" id="startWithMusic" checked />
+            <span class="toggle-indicator" aria-hidden="true"></span>
+            <span class="toggle-text">Tocar "Dracula" ao começar</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Foto de capa em Polaroid 3D interativo + Sprite sentadinho na borda superior! -->
+      <div class="hero-photo-wrap reveal" style="--reveal-delay: 140ms;">
+        <div class="polaroid-perch-host">
+          <div class="pj-sprite-perch" data-pj-sprite="sentados" title="Sentadinhos na nossa foto! Toque na gente!"></div>
+          <div class="polaroid-card polaroid-card--hero" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid de capa: Pedro e Júlia">
+          <div class="polaroid-inner">
+            <div class="polaroid-face polaroid-front">
+              <div class="polaroid-frame polaroid-frame--hero">
+                <div class="photo-surface" data-fallback-title="Pedro &amp; Júlia" data-fallback-file="assets/fotos/00-capa.jpg" data-fallback-date="CAPA • 2026">
+                  <img src="assets/fotos/00-capa.jpg" alt="Foto de capa de Pedro e Júlia" loading="eager" decoding="async" />
+                </div>
+                <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto de capa" data-lightbox-src="assets/fotos/00-capa.jpg" data-lightbox-date="2026" data-lightbox-title="Pedro &amp; Júlia" data-lightbox-caption="Retrospectiva 2026 — de muitas que virão.">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                </button>
+              </div>
+              <div class="polaroid-chin">
+                <span class="polaroid-handwriting">Pedro &amp; Júlia • 2026</span>
+                <span class="polaroid-flip-cue">Toque para virar ↻</span>
+              </div>
+            </div>
+
+            <div class="polaroid-face polaroid-back">
+              <div class="polaroid-frame polaroid-frame--hero polaroid-frame--art">
+                <div class="photo-surface" data-fallback-title="Versão ilustrada" data-fallback-file="assets/fotos/00-capa-art.jpg" data-fallback-date="VERSO ILUSTRADO">
+                  <img src="assets/fotos/00-capa-art.jpg" alt="Versão ilustrada da foto de capa de Pedro e Júlia" loading="eager" decoding="async" />
+                </div>
+                <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração da capa" data-lightbox-src="assets/fotos/00-capa-art.jpg" data-lightbox-date="2026 • Versão ilustrada" data-lightbox-title="Pedro &amp; Júlia (Ilustração)" data-lightbox-caption="A nossa foto de capa redesenhada no estilo especial.">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                </button>
+              </div>
+              <div class="polaroid-chin">
+                <span class="polaroid-handwriting">Versão ilustrada ✨</span>
+                <span class="polaroid-flip-cue">Voltar à foto ↻</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         3. PAINEL DE CONTADORES EM TEMPO REAL
+         ===================================================================== -->
+    <section class="section counters-section" id="contadores" aria-labelledby="counters-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Nosso tempo juntos</span>
+          <h2 id="counters-heading" class="section-title">Cada segundo conta com você</h2>
+          <p class="section-lead">
+            Números em tempo real de uma história que só está começando.
+          </p>
+        </div>
+
+        <!-- Sprite animado: Caminhando de Mãos Dadas -->
+        <div class="pj-sprite-banner reveal" aria-label="Pedro e Júlia caminhando de mãos dadas em pixel art">
+          <div class="pj-sprite-stage pj-sprite-stage--walk" data-pj-sprite="caminhando" title="Toque na gente!"></div>
+          <span class="pj-sprite-whisper">Caminhando juntinhos por cada capítulo de 2026</span>
+        </div>
+
+        <div class="counters-grid counters-grid--five">
+          <!-- CARD 1: Tempo de Namoro (desde 08/03/2026) -->
+          <article class="glass-card counter-card counter-card--featured accent-gradient reveal">
+            <div class="card-top">
+              <span class="card-kicker">Desde 08/03/2026</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 class="counter-label">Tempo de Namoro</h3>
+            <div class="timer-grid" id="timer-namoro" aria-live="off">
+              <div class="time-unit"><span class="time-value" data-unit="days">00</span><span class="time-caption">dias</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="hours">00</span><span class="time-caption">horas</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="minutes">00</span><span class="time-caption">min</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="seconds">00</span><span class="time-caption">seg</span></div>
+            </div>
+            <p class="counter-note">Construindo o nosso "nós dois", um dia incrível de cada vez.</p>
+          </article>
+
+          <!-- CARD 2: Contagem Regressiva para 1 Ano (08/03/2027 + barra de progresso) -->
+          <article class="glass-card counter-card counter-card--featured accent-lilac reveal" style="--reveal-delay: 80ms;">
+            <div class="card-top">
+              <span class="card-kicker">Rumo a 08/03/2027</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4"></path>
+                  <path d="m16.2 7.8 2.9-2.9"></path>
+                  <path d="M18 12h4"></path>
+                  <path d="m16.2 16.2 2.9 2.9"></path>
+                  <path d="M12 18v4"></path>
+                  <path d="m4.9 19.1 2.9-2.9"></path>
+                  <path d="M2 12h4"></path>
+                  <path d="m4.9 4.9 2.9 2.9"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 class="counter-label">Contagem Regressiva para 1 Ano</h3>
+            <div class="timer-grid" id="timer-um-ano" aria-live="off">
+              <div class="time-unit"><span class="time-value" data-unit="days">00</span><span class="time-caption">dias</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="hours">00</span><span class="time-caption">horas</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="minutes">00</span><span class="time-caption">min</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="seconds">00</span><span class="time-caption">seg</span></div>
+            </div>
+            <div class="year-progress" aria-label="Progresso do primeiro ano de namoro">
+              <div class="year-progress-meta">
+                <span>Progresso do 1º ano</span>
+                <strong id="yearProgressPercent">0%</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="yearProgressBar" style="width: 0%;"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: Desde o Encontro Zero (18/12/2025) -->
+          <article class="glass-card counter-card accent-gradient reveal" style="--reveal-delay: 120ms;">
+            <div class="card-top">
+              <span class="card-kicker">Desde 18/12/2025</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </span>
+            </div>
+            <h3 class="counter-label">Desde o Encontro Zero</h3>
+            <div class="timer-grid" id="timer-encontro-zero" aria-live="off">
+              <div class="time-unit"><span class="time-value" data-unit="days">00</span><span class="time-caption">dias</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="hours">00</span><span class="time-caption">horas</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="minutes">00</span><span class="time-caption">min</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="seconds">00</span><span class="time-caption">seg</span></div>
+            </div>
+            <p class="counter-note">O primeiro capítulo antes mesmo da gente perceber.</p>
+          </article>
+
+          <!-- CARD 4: Desde o Primeiro Encontro e Primeiro Beijo (18/01/2026) -->
+          <article class="glass-card counter-card accent-emerald reveal" style="--reveal-delay: 160ms;">
+            <div class="card-top">
+              <span class="card-kicker">Desde 18/01/2026</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 class="counter-label">Desde o Primeiro Encontro e Primeiro Beijo</h3>
+            <div class="timer-grid" id="timer-primeiro-beijo" aria-live="off">
+              <div class="time-unit"><span class="time-value" data-unit="days">00</span><span class="time-caption">dias</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="hours">00</span><span class="time-caption">horas</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="minutes">00</span><span class="time-caption">min</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="seconds">00</span><span class="time-caption">seg</span></div>
+            </div>
+            <p class="counter-note">Desde aquele capítulo inesquecível na Livraria Leitura.</p>
+          </article>
+
+          <!-- CARD 5: Saudade de Fim de Ano / Reencontro (08/01/2027) -->
+          <article class="glass-card counter-card accent-lilac reveal" style="--reveal-delay: 200ms;">
+            <div class="card-top">
+              <span class="card-kicker">Reencontro • 08/01/2027</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
+            </div>
+            <h3 class="counter-label">Saudade de Fim de Ano (Reencontro)</h3>
+            <div class="timer-grid" id="timer-reencontro" aria-live="off">
+              <div class="time-unit"><span class="time-value" data-unit="days">00</span><span class="time-caption">dias</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="hours">00</span><span class="time-caption">horas</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="minutes">00</span><span class="time-caption">min</span></div>
+              <div class="time-unit"><span class="time-value" data-unit="seconds">00</span><span class="time-caption">seg</span></div>
+            </div>
+            <p class="counter-note counter-note--italic" id="reencontroNote">
+              "Contando os segundos para te ver de novo depois das festas"
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. LINHA DO TEMPO 2026 (ORDEM CRONOLÓGICA)
+         ===================================================================== -->
+    <section class="section timeline-section" id="linha-do-tempo" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Capítulos em ordem cronológica</span>
+          <h2 id="timeline-heading" class="section-title">Linha do Tempo 2026</h2>
+          <p class="section-lead">
+            Toque em qualquer Polaroid para virar e descobrir a versão ilustrada no verso.
+          </p>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <!-- Linha central em gradiente lilás/esmeralda -->
+          <div class="timeline-line" aria-hidden="true">
+            <div class="timeline-line-progress" id="timelineLineProgress"></div>
+          </div>
+
+          <!-- MARCO 1: 18/12/2025 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <time class="date-badge" datetime="2025-12-18">18/12/2025</time>
+                <span class="chapter-index">01</span>
+              </div>
+              <h3 class="timeline-title">Encontro Zero</h3>
+              <div class="polaroid-grid">
+                <div class="polaroid-card polaroid-card--compact polaroid-card--tilt-left" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid: Encontro Zero">
+                  <div class="polaroid-inner">
+                    <div class="polaroid-face polaroid-front">
+                      <div class="polaroid-frame polaroid-frame--portrait">
+                        <div class="photo-surface" data-fallback-title="Encontro Zero" data-fallback-file="assets/galeria/encontro-zero/02.jpg" data-fallback-date="18/12/2025">
+                          <img src="assets/galeria/encontro-zero/02.jpg" alt="Encontro Zero em 18/12/2025" style="object-position: center 35%;" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto: Encontro Zero" data-lightbox-src="assets/galeria/encontro-zero/02.jpg" data-lightbox-date="18/12/2025" data-lightbox-title="Encontro Zero" data-lightbox-caption="O dia em que saímos e nem sabíamos ainda que já era um encontro — e você nem sabia que eu já queria te beijar.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Encontro Zero</span>
+                        <span class="polaroid-flip-cue">Virar ↻</span>
+                      </div>
+                    </div>
+                    <div class="polaroid-face polaroid-back">
+                      <div class="polaroid-frame polaroid-frame--portrait polaroid-frame--art">
+                        <div class="photo-surface" data-fallback-title="Ilustração Encontro Zero" data-fallback-file="assets/galeria/encontro-zero/02-art.jpg" data-fallback-date="18/12/2025">
+                          <img src="assets/galeria/encontro-zero/02-art.jpg" alt="Versão ilustrada: Encontro Zero" style="object-position: center 35%;" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração: Encontro Zero" data-lightbox-src="assets/galeria/encontro-zero/02-art.jpg" data-lightbox-date="18/12/2025 • Versão ilustrada" data-lightbox-title="Encontro Zero" data-lightbox-caption="O dia em que saímos sem saber que já era um encontro — versão ilustrada.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Ilustrada ✨</span>
+                        <span class="polaroid-flip-cue">Foto ↻</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="polaroid-card polaroid-card--compact polaroid-card--tilt-right" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid 2: Encontro Zero">
+                  <div class="polaroid-inner">
+                    <div class="polaroid-face polaroid-front">
+                      <div class="polaroid-frame polaroid-frame--portrait">
+                        <div class="photo-surface" data-fallback-title="Encontro Zero" data-fallback-file="assets/galeria/encontro-zero/01-poster.jpg" data-fallback-date="18/12/2025">
+                          <img src="assets/galeria/encontro-zero/01-poster.jpg" alt="Registro do Encontro Zero em 18/12/2025" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto 2: Encontro Zero" data-lightbox-src="assets/galeria/encontro-zero/01-poster.jpg" data-lightbox-date="18/12/2025" data-lightbox-title="Encontro Zero" data-lightbox-caption="Registro especial do nosso Encontro Zero em 18/12/2025.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">18/12/25</span>
+                        <span class="polaroid-flip-cue">Virar ↻</span>
+                      </div>
+                    </div>
+                    <div class="polaroid-face polaroid-back">
+                      <div class="polaroid-note-back">
+                        <span class="note-back-date">18/12/2025</span>
+                        <p class="note-back-quote">"O comecinho de tudo — quando a gente nem imaginava o tamanho da história que vinha pela frente."</p>
+                        <span class="note-back-sign">— Pedro &amp; Júlia</span>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Encontro Zero ✨</span>
+                        <span class="polaroid-flip-cue">Foto ↻</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="timeline-text">
+                O dia em que saímos e nem sabíamos ainda que já era um encontro — e você nem sabia que eu já queria te beijar.
+              </p>
+            </div>
+          </article>
+
+          <!-- MARCO 2: 18/01/2026 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <time class="date-badge" datetime="2026-01-18">18/01/2026</time>
+                <span class="chapter-index">02</span>
+              </div>
+              <h3 class="timeline-title">Primeiro Encontro &amp; Primeiro Beijo</h3>
+              <div class="polaroid-card polaroid-card--tilt-right" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid: Primeiro Encontro e Primeiro Beijo">
+                <div class="polaroid-inner">
+                  <div class="polaroid-face polaroid-front">
+                    <div class="polaroid-frame">
+                      <div class="photo-surface" data-fallback-title="Primeiro Encontro &amp; Primeiro Beijo" data-fallback-file="assets/fotos/02-primeiro-beijo.jpg" data-fallback-date="18/01/2026">
+                        <img src="assets/fotos/02-primeiro-beijo.jpg" alt="Primeiro Encontro e Primeiro Beijo na Livraria Leitura" style="object-position: center 78%;" loading="lazy" decoding="async" />
+                      </div>
+                      <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto real: Primeiro Encontro" data-lightbox-src="assets/fotos/02-primeiro-beijo.jpg" data-lightbox-date="18/01/2026" data-lightbox-title="Primeiro Encontro &amp; Primeiro Beijo" data-lightbox-caption="Na Livraria Leitura — onde tudo realmente começou.">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                      </button>
+                    </div>
+                    <div class="polaroid-chin">
+                      <span class="polaroid-handwriting">Livraria Leitura • 18/01/26</span>
+                      <span class="polaroid-flip-cue">Toque para virar ↻</span>
+                    </div>
+                  </div>
+                  <div class="polaroid-face polaroid-back">
+                    <div class="polaroid-frame polaroid-frame--art">
+                      <div class="photo-surface" data-fallback-title="Versão ilustrada" data-fallback-file="assets/fotos/02-primeiro-beijo-art.jpg" data-fallback-date="18/01/2026">
+                        <img src="assets/fotos/02-primeiro-beijo-art.jpg" alt="Versão ilustrada: Livraria Leitura" style="object-position: center 78%;" loading="lazy" decoding="async" />
+                      </div>
+                      <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração: Primeiro Encontro" data-lightbox-src="assets/fotos/02-primeiro-beijo-art.jpg" data-lightbox-date="18/01/2026 • Versão ilustrada" data-lightbox-title="Primeiro Encontro &amp; Primeiro Beijo" data-lightbox-caption="Na Livraria Leitura — versão ilustrada.">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                      </button>
+                    </div>
+                    <div class="polaroid-chin">
+                      <span class="polaroid-handwriting">Versão ilustrada ✨</span>
+                      <span class="polaroid-flip-cue">Voltar à foto ↻</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="timeline-text">
+                Na Livraria Leitura — onde tudo realmente começou.
+              </p>
+            </div>
+          </article>
+
+          <!-- MARCO 3: 07/02/2026 (NOVO!) -->
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <time class="date-badge" datetime="2026-02-07">07/02/2026</time>
+                <span class="chapter-index">03</span>
+              </div>
+              <h3 class="timeline-title">Date de Pintura</h3>
+              <div class="polaroid-card polaroid-card--tilt-left" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid: Date de Pintura">
+                <div class="polaroid-inner">
+                  <div class="polaroid-face polaroid-front">
+                    <div class="polaroid-frame polaroid-frame--portrait">
+                      <div class="photo-surface">
+                        <img src="assets/galeria/date-pintura/01.jpg" alt="Date de pintura com P + J = coração" style="object-position: center 45%;" loading="lazy" decoding="async" />
+                      </div>
+                      <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto: Date de Pintura" data-lightbox-src="assets/galeria/date-pintura/01.jpg" data-lightbox-date="07/02/2026" data-lightbox-title="Date de Pintura" data-lightbox-caption="P + J = ♥ — tintas, desenhos na pele e um dia antes do nosso namoro não oficial.">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                      </button>
+                    </div>
+                    <div class="polaroid-chin">
+                      <span class="polaroid-handwriting">Date de Pintura • 07/02/26</span>
+                      <span class="polaroid-flip-cue">Toque para virar ↻</span>
+                    </div>
+                  </div>
+                  <div class="polaroid-face polaroid-back">
+                    <div class="polaroid-frame polaroid-frame--portrait polaroid-frame--art">
+                      <div class="photo-surface" data-fallback-title="Ilustração Date de Pintura" data-fallback-file="assets/galeria/date-pintura/01-art.jpg" data-fallback-date="07/02/2026">
+                        <img src="assets/galeria/date-pintura/01-art.jpg" alt="Versão ilustrada: Date de Pintura P + J = ♥" style="object-position: center 45%;" loading="lazy" decoding="async" />
+                      </div>
+                      <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração: Date de Pintura" data-lightbox-src="assets/galeria/date-pintura/01-art.jpg" data-lightbox-date="07/02/2026 • Versão ilustrada" data-lightbox-title="Date de Pintura" data-lightbox-caption="P + J = ♥ em tinta lilás — versão ilustrada.">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                      </button>
+                    </div>
+                    <div class="polaroid-chin">
+                      <span class="polaroid-handwriting">Versão ilustrada ✨</span>
+                      <span class="polaroid-flip-cue">Voltar à foto ↻</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="timeline-text">
+                Tinta lilás, criatividade e P + J = ♥ — um dos dates mais fofos do começo do ano.
+              </p>
+            </div>
+          </article>
+
+          <!-- MARCO 4: 08/03/2026 (BUNDLE EXPLOSIVO COM AS 8 FOTOS REAIS!) -->
+          <article class="timeline-item reveal">
+            <div class="timeline-node timeline-node--pulse" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <time class="date-badge" datetime="2026-03-08">08/03/2026</time>
+                <span class="chapter-index">04</span>
+              </div>
+              <h3 class="timeline-title">Dia do Pedido de Namoro (O Sim)</h3>
+              <button type="button" class="polaroid-bundle" data-pack-id="pedido-namoro" aria-label="Abrir bundle com 9 fotos do Dia do Pedido de Namoro">
+                <span class="bundle-layer bundle-layer--3" aria-hidden="true">
+                  <img src="assets/galeria/pedido-namoro/06.jpg" alt="" loading="lazy" />
+                </span>
+                <span class="bundle-layer bundle-layer--2" aria-hidden="true">
+                  <img src="assets/galeria/pedido-namoro/08-art.jpg" alt="" loading="lazy" />
+                </span>
+                <span class="bundle-top polaroid-face">
+                  <span class="polaroid-frame polaroid-frame--portrait">
+                    <img src="assets/galeria/pedido-namoro/08.jpg" alt="Dia do pedido de namoro com rosas lilás e alianças" style="object-position: center 28%;" loading="lazy" decoding="async" />
+                    <span class="bundle-count-pill">9 fotos • Abrir pack ✨</span>
+                  </span>
+                  <span class="polaroid-chin">
+                    <span class="polaroid-handwriting">O nosso Sim • 08/03/26</span>
+                    <span class="polaroid-flip-cue">Explodir álbum ✦</span>
+                  </span>
+                </span>
+              </button>
+              <p class="timeline-text">
+                O dia oficial em que viramos nós dois — toque no maço de Polaroids para abrir todos os registros desse dia inesquecível.
+              </p>
+            </div>
+          </article>
+
+          <!-- MARCO 5: 31/03/2026 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <time class="date-badge" datetime="2026-03-31">31/03/2026</time>
+                <span class="chapter-index">05</span>
+              </div>
+              <h3 class="timeline-title">Virada de Estudos de OP1</h3>
+              <div class="polaroid-grid">
+                <div class="polaroid-card polaroid-card--compact polaroid-card--tilt-left" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid 1: Virada de Estudos de OP1">
+                  <div class="polaroid-inner">
+                    <div class="polaroid-face polaroid-front">
+                      <div class="polaroid-frame polaroid-frame--square">
+                        <div class="photo-surface" data-fallback-title="Virada de OP1" data-fallback-file="assets/fotos/04-op1-2.jpg" data-fallback-date="31/03/2026">
+                          <img src="assets/fotos/04-op1-2.jpg" alt="Virada de estudos de OP1 no Centro de Inovações" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto 1: OP1" data-lightbox-src="assets/fotos/04-op1-2.jpg" data-lightbox-date="31/03/2026" data-lightbox-title="Virada de Estudos de OP1" data-lightbox-caption="Noite virada estudando OP1 no Centro de Inovações — parceria até no caos.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Caos de OP1</span>
+                        <span class="polaroid-flip-cue">Virar ↻</span>
+                      </div>
+                    </div>
+                    <div class="polaroid-face polaroid-back">
+                      <div class="polaroid-frame polaroid-frame--square polaroid-frame--art">
+                        <div class="photo-surface" data-fallback-title="Ilustração OP1" data-fallback-file="assets/fotos/04-op1-2-art.jpg" data-fallback-date="31/03/2026">
+                          <img src="assets/fotos/04-op1-2-art.jpg" alt="Versão ilustrada: Virada de estudos de OP1" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração 1: OP1" data-lightbox-src="assets/fotos/04-op1-2-art.jpg" data-lightbox-date="31/03/2026 • Versão ilustrada" data-lightbox-title="Virada de Estudos de OP1" data-lightbox-caption="Noite virada estudando OP1 — versão ilustrada.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Ilustrada ✨</span>
+                        <span class="polaroid-flip-cue">Foto ↻</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="polaroid-card polaroid-card--compact polaroid-card--tilt-right" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid 2: Virada de Estudos de OP1">
+                  <div class="polaroid-inner">
+                    <div class="polaroid-face polaroid-front">
+                      <div class="polaroid-frame polaroid-frame--square">
+                        <div class="photo-surface" data-fallback-title="Virada de OP1" data-fallback-file="assets/fotos/04-op1.jpg" data-fallback-date="31/03/2026">
+                          <img src="assets/fotos/04-op1.jpg" alt="Pedro e Júlia estudando OP1 de madrugada" style="object-position: center 28%;" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto 2: OP1" data-lightbox-src="assets/fotos/04-op1.jpg" data-lightbox-date="31/03/2026" data-lightbox-title="Virada de Estudos de OP1" data-lightbox-caption="Livros, tablets, madrugada e muito sorriso — parceria até no caos.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Madrugada juntos</span>
+                        <span class="polaroid-flip-cue">Virar ↻</span>
+                      </div>
+                    </div>
+                    <div class="polaroid-face polaroid-back">
+                      <div class="polaroid-frame polaroid-frame--square polaroid-frame--art">
+                        <div class="photo-surface" data-fallback-title="Ilustração OP1" data-fallback-file="assets/fotos/04-op1-art.jpg" data-fallback-date="31/03/2026">
+                          <img src="assets/fotos/04-op1-art.jpg" alt="Versão ilustrada: Pedro e Júlia estudando OP1" style="object-position: center 28%;" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração 2: OP1" data-lightbox-src="assets/fotos/04-op1-art.jpg" data-lightbox-date="31/03/2026 • Versão ilustrada" data-lightbox-title="Virada de Estudos de OP1" data-lightbox-caption="Madrugada estudando OP1 — versão ilustrada.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Ilustrada ✨</span>
+                        <span class="polaroid-flip-cue">Foto ↻</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="timeline-card-footer-with-sprite">
+                <p class="timeline-text">
+                  Noite virada estudando OP1 no Centro de Inovações — parceria até no caos.
+                </p>
+                <div class="pj-sprite-inline pj-sprite-inline--sm" data-pj-sprite="estudando" title="Madrugada estudando juntos!"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- MARCO 6: 14/05/2026 (DESTAQUE ESPECIAL: MINHA FOTO FAVORITA) -->
+          <article class="timeline-item timeline-item--favorite reveal">
+            <div class="timeline-node timeline-node--star" aria-hidden="true"></div>
+            <div class="glass-card timeline-card timeline-card--favorite">
+              <div class="favorite-seal" aria-label="Destaque: Minha foto favorita">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z"></path>
+                </svg>
+                <span>Minha foto favorita</span>
+              </div>
+              <div class="timeline-meta">
+                <time class="date-badge" datetime="2026-05-14">14/05/2026</time>
+                <span class="chapter-index">06</span>
+              </div>
+              <h3 class="timeline-title">Cerimônia de Posse da PROTEQ</h3>
+              <div class="polaroid-grid">
+                <div class="polaroid-card polaroid-card--compact polaroid-card--tilt-left" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid favorita 1: PROTEQ">
+                  <div class="polaroid-inner">
+                    <div class="polaroid-face polaroid-front">
+                      <div class="polaroid-frame polaroid-frame--portrait">
+                        <div class="photo-surface" data-fallback-title="Posse da PROTEQ" data-fallback-file="assets/fotos/05-proteq.jpg" data-fallback-date="★ FAVORITA">
+                          <img src="assets/fotos/05-proteq.jpg" alt="Cerimônia de Posse da PROTEQ — Minha foto favorita" style="object-position: center 22%;" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto favorita 1" data-lightbox-src="assets/fotos/05-proteq.jpg" data-lightbox-date="14/05/2026 • ★ Minha foto favorita" data-lightbox-title="Cerimônia de Posse da PROTEQ" data-lightbox-caption="Sem dúvida, a minha foto favorita da gente em 2026.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">★ Minha favorita</span>
+                        <span class="polaroid-flip-cue">Virar ↻</span>
+                      </div>
+                    </div>
+                    <div class="polaroid-face polaroid-back">
+                      <div class="polaroid-frame polaroid-frame--portrait polaroid-frame--art">
+                        <div class="photo-surface" data-fallback-title="Ilustração PROTEQ" data-fallback-file="assets/fotos/05-proteq-art.jpg" data-fallback-date="★ ILUSTRADA">
+                          <img src="assets/fotos/05-proteq-art.jpg" alt="Versão ilustrada: Beijo na Posse da PROTEQ" style="object-position: center 22%;" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração favorita 1" data-lightbox-src="assets/fotos/05-proteq-art.jpg" data-lightbox-date="14/05/2026 • ★ Versão ilustrada" data-lightbox-title="Cerimônia de Posse da PROTEQ" data-lightbox-caption="A minha foto favorita da gente em versão ilustrada.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Ilustrada ✨</span>
+                        <span class="polaroid-flip-cue">Foto ↻</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="polaroid-card polaroid-card--compact polaroid-card--tilt-right" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid favorita 2: PROTEQ">
+                  <div class="polaroid-inner">
+                    <div class="polaroid-face polaroid-front">
+                      <div class="polaroid-frame polaroid-frame--portrait">
+                        <div class="photo-surface" data-fallback-title="Posse da PROTEQ" data-fallback-file="assets/fotos/05-proteq-2.jpg" data-fallback-date="14/05/2026">
+                          <img src="assets/fotos/05-proteq-2.jpg" alt="Pedro e Júlia sorrindo abraçados na Posse da PROTEQ" style="object-position: center 18%;" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto favorita 2" data-lightbox-src="assets/fotos/05-proteq-2.jpg" data-lightbox-date="14/05/2026 • ★ Minha foto favorita" data-lightbox-title="Cerimônia de Posse da PROTEQ" data-lightbox-caption="Sorriso fácil e orgulho lado a lado na Posse da PROTEQ.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Posse PROTEQ</span>
+                        <span class="polaroid-flip-cue">Virar ↻</span>
+                      </div>
+                    </div>
+                    <div class="polaroid-face polaroid-back">
+                      <div class="polaroid-frame polaroid-frame--portrait polaroid-frame--art">
+                        <div class="photo-surface" data-fallback-title="Versão ilustrada em breve" data-fallback-file="assets/fotos/05-proteq-2-art.jpg" data-fallback-date="14/05/2026">
+                          <img src="assets/fotos/05-proteq-2-art.jpg" alt="Versão ilustrada: Abraço na Posse da PROTEQ" style="object-position: center 18%;" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração favorita 2" data-lightbox-src="assets/fotos/05-proteq-2-art.jpg" data-lightbox-date="14/05/2026 • Versão ilustrada" data-lightbox-title="Cerimônia de Posse da PROTEQ" data-lightbox-caption="Abraço na Posse da PROTEQ — versão ilustrada.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Ilustrada ✨</span>
+                        <span class="polaroid-flip-cue">Foto ↻</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="timeline-text">
+                Um registro especial demais para guardar — orgulho, sorriso fácil e, disparado, a minha foto favorita de nós dois.
+              </p>
+            </div>
+          </article>
+
+          <!-- MARCO 7: 18/05/2026 (NOVO!) -->
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <time class="date-badge" datetime="2026-05-18">18/05/2026</time>
+                <span class="chapter-index">07</span>
+              </div>
+              <h3 class="timeline-title">Date da Copa do Mundo</h3>
+              <div class="polaroid-card polaroid-card--tilt-left" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid: Date da Copa do Mundo">
+                <div class="polaroid-inner">
+                  <div class="polaroid-face polaroid-front">
+                    <div class="polaroid-frame">
+                      <div class="photo-surface">
+                        <img src="assets/galeria/date-copa/01.jpg" alt="Date da Copa do Mundo com camisas do Brasil" style="object-position: center 22%;" loading="lazy" decoding="async" />
+                      </div>
+                      <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto: Date da Copa do Mundo" data-lightbox-src="assets/galeria/date-copa/01.jpg" data-lightbox-date="18/05/2026" data-lightbox-title="Date da Copa do Mundo" data-lightbox-caption="De verde e amarelo torcendo juntinhos na Copa de 2026!">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                      </button>
+                    </div>
+                    <div class="polaroid-chin">
+                      <span class="polaroid-handwriting">Date da Copa • 18/05/26</span>
+                      <span class="polaroid-flip-cue">Toque para virar ↻</span>
+                    </div>
+                  </div>
+                  <div class="polaroid-face polaroid-back">
+                    <div class="polaroid-frame polaroid-frame--art">
+                      <div class="photo-surface" data-fallback-title="Ilustração Date da Copa" data-fallback-file="assets/galeria/date-copa/01-art.jpg" data-fallback-date="18/05/2026">
+                        <img src="assets/galeria/date-copa/01-art.jpg" alt="Versão ilustrada: Date da Copa do Mundo" style="object-position: center 22%;" loading="lazy" decoding="async" />
+                      </div>
+                      <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração: Date da Copa" data-lightbox-src="assets/galeria/date-copa/01-art.jpg" data-lightbox-date="18/05/2026 • Versão ilustrada" data-lightbox-title="Date da Copa do Mundo" data-lightbox-caption="Torcendo juntinhos de verde e amarelo — versão ilustrada.">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                      </button>
+                    </div>
+                    <div class="polaroid-chin">
+                      <span class="polaroid-handwriting">Versão ilustrada ✨</span>
+                      <span class="polaroid-flip-cue">Voltar à foto ↻</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="timeline-text">
+                Torcendo juntinhos de verde e amarelo no nosso date da Copa do Mundo.
+              </p>
+            </div>
+          </article>
+
+          <!-- MARCO 8: 31/07/2026 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <time class="date-badge" datetime="2026-07-31">31/07/2026</time>
+                <span class="chapter-index">08</span>
+              </div>
+              <h3 class="timeline-title">Aniversário da Júlia</h3>
+              <div class="polaroid-grid">
+                <div class="polaroid-card polaroid-card--compact polaroid-card--tilt-left" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid 1: Aniversário da Júlia">
+                  <div class="polaroid-inner">
+                    <div class="polaroid-face polaroid-front">
+                      <div class="polaroid-frame polaroid-frame--square">
+                        <div class="photo-surface" data-fallback-title="Aniversário da Júlia" data-fallback-file="assets/fotos/06-aniversario-rex.jpg" data-fallback-date="31/07/2026">
+                          <img src="assets/fotos/06-aniversario-rex.jpg" alt="Beijo no aniversário de 23 anos da Júlia no Rex" style="object-position: center 45%;" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto 1: Aniversário" data-lightbox-src="assets/fotos/06-aniversario-rex.jpg" data-lightbox-date="31/07/2026" data-lightbox-title="Aniversário da Júlia" data-lightbox-caption="Celebrando os seus 23 anos — e a minha primeira vez no Rex.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">23 anos no Rex</span>
+                        <span class="polaroid-flip-cue">Virar ↻</span>
+                      </div>
+                    </div>
+                    <div class="polaroid-face polaroid-back">
+                      <div class="polaroid-frame polaroid-frame--square polaroid-frame--art">
+                        <div class="photo-surface" data-fallback-title="Versão ilustrada em breve" data-fallback-file="assets/fotos/06-aniversario-rex-art.jpg" data-fallback-date="31/07/2026">
+                          <img src="assets/fotos/06-aniversario-rex-art.jpg" alt="Versão ilustrada: Beijo no aniversário da Júlia" style="object-position: center 45%;" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração 1: Aniversário" data-lightbox-src="assets/fotos/06-aniversario-rex-art.jpg" data-lightbox-date="31/07/2026 • Versão ilustrada" data-lightbox-title="Aniversário da Júlia" data-lightbox-caption="23 anos no Rex — versão ilustrada.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Ilustrada ✨</span>
+                        <span class="polaroid-flip-cue">Foto ↻</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="polaroid-card polaroid-card--compact polaroid-card--tilt-right" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid 2: Aniversário da Júlia">
+                  <div class="polaroid-inner">
+                    <div class="polaroid-face polaroid-front">
+                      <div class="polaroid-frame polaroid-frame--square">
+                        <div class="photo-surface" data-fallback-title="Aniversário da Júlia" data-fallback-file="assets/fotos/06-aniversario-rex-2.jpg" data-fallback-date="31/07/2026">
+                          <img src="assets/fotos/06-aniversario-rex-2.jpg" alt="Pedro e Júlia sorrindo no aniversário dela no Rex" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto 2: Aniversário" data-lightbox-src="assets/fotos/06-aniversario-rex-2.jpg" data-lightbox-date="31/07/2026" data-lightbox-title="Aniversário da Júlia" data-lightbox-caption="Celebrando o seu dia — e a minha primeira vez no Rex.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Noite especial</span>
+                        <span class="polaroid-flip-cue">Virar ↻</span>
+                      </div>
+                    </div>
+                    <div class="polaroid-face polaroid-back">
+                      <div class="polaroid-frame polaroid-frame--square polaroid-frame--art">
+                        <div class="photo-surface" data-fallback-title="Versão ilustrada" data-fallback-file="assets/fotos/00-capa-art.jpg" data-fallback-date="31/07/2026">
+                          <img src="assets/fotos/00-capa-art.jpg" alt="Versão ilustrada: Pedro e Júlia no Rex" loading="lazy" decoding="async" />
+                        </div>
+                        <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração 2: Aniversário" data-lightbox-src="assets/fotos/00-capa-art.jpg" data-lightbox-date="31/07/2026 • Versão ilustrada" data-lightbox-title="Aniversário da Júlia" data-lightbox-caption="Noite especial no Rex — versão ilustrada.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                        </button>
+                      </div>
+                      <div class="polaroid-chin">
+                        <span class="polaroid-handwriting">Ilustrada ✨</span>
+                        <span class="polaroid-flip-cue">Foto ↻</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="timeline-text">
+                Celebrando o seu dia — e a minha primeira vez no Rex.
+              </p>
+            </div>
+          </article>
+
+          <!-- MARCO 9: 12/08/2026 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <time class="date-badge" datetime="2026-08-12">12/08/2026</time>
+                <span class="chapter-index">09</span>
+              </div>
+              <h3 class="timeline-title">Date de Planejamento de Hobbies</h3>
+              <div class="polaroid-card polaroid-card--tilt-left" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid: Date de Planejamento de Hobbies">
+                <div class="polaroid-inner">
+                  <div class="polaroid-face polaroid-front">
+                    <div class="polaroid-frame">
+                      <div class="photo-surface" data-fallback-title="Date de Planejamento de Hobbies" data-fallback-file="assets/fotos/07-hobbies.jpg" data-fallback-date="12/08/2026">
+                        <img src="assets/fotos/07-hobbies.jpg" alt="Date de planejamento de hobbies em 12/08/2026" loading="lazy" decoding="async" />
+                      </div>
+                      <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto: Hobbies" data-lightbox-src="assets/fotos/07-hobbies.jpg" data-lightbox-date="12/08/2026" data-lightbox-title="Date de Planejamento de Hobbies" data-lightbox-caption="Planejando nossas próximas aventuras e projetos juntos.">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                      </button>
+                    </div>
+                    <div class="polaroid-chin">
+                      <span class="polaroid-handwriting">Date de Hobbies • 12/08/26</span>
+                      <span class="polaroid-flip-cue">Toque para virar ↻</span>
+                    </div>
+                  </div>
+                  <div class="polaroid-face polaroid-back">
+                    <div class="polaroid-frame polaroid-frame--art">
+                      <div class="photo-surface" data-fallback-title="Versão ilustrada em breve" data-fallback-file="assets/fotos/07-hobbies-art.jpg" data-fallback-date="12/08/2026">
+                        <img src="assets/fotos/07-hobbies-art.jpg" alt="Versão ilustrada: Date de Hobbies" loading="lazy" decoding="async" />
+                      </div>
+                      <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração: Hobbies" data-lightbox-src="assets/fotos/07-hobbies-art.jpg" data-lightbox-date="12/08/2026 • Versão ilustrada" data-lightbox-title="Date de Planejamento de Hobbies" data-lightbox-caption="Date de Hobbies — versão ilustrada.">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                      </button>
+                    </div>
+                    <div class="polaroid-chin">
+                      <span class="polaroid-handwriting">Versão ilustrada ✨</span>
+                      <span class="polaroid-flip-cue">Voltar à foto ↻</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="timeline-text">
+                Planejando nossas próximas aventuras e projetos juntos.
+              </p>
+            </div>
+          </article>
+
+          <!-- MARCO 10: 25/10/2026 (NOVO — BUNDLE DE 3 FOTOS!) -->
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <time class="date-badge" datetime="2026-10-25">25/10/2026</time>
+                <span class="chapter-index">10</span>
+              </div>
+              <h3 class="timeline-title">Eleições</h3>
+              <button type="button" class="polaroid-bundle" data-pack-id="eleicoes" aria-label="Abrir bundle com 3 fotos das Eleições">
+                <span class="bundle-layer bundle-layer--3" aria-hidden="true">
+                  <img src="assets/galeria/eleicoes/03.jpg" alt="" loading="lazy" />
+                </span>
+                <span class="bundle-layer bundle-layer--2" aria-hidden="true">
+                  <img src="assets/galeria/eleicoes/02.jpg" alt="" loading="lazy" />
+                </span>
+                <span class="bundle-top polaroid-face">
+                  <span class="polaroid-frame">
+                    <img src="assets/galeria/eleicoes/01.jpg" alt="Acompanhando as eleições de 2026 juntos" style="object-position: center 25%;" loading="lazy" decoding="async" />
+                    <span class="bundle-count-pill">3 fotos • Abrir pack ✨</span>
+                  </span>
+                  <span class="polaroid-chin">
+                    <span class="polaroid-handwriting">Eleições • 25/10/26</span>
+                    <span class="polaroid-flip-cue">Explodir álbum ✦</span>
+                  </span>
+                </span>
+              </button>
+              <p class="timeline-text">
+                Acompanhando juntos as eleições de 2026 — até em dia de debate vira momento especial com você.
+              </p>
+            </div>
+          </article>
+
+          <!-- MARCO 11: 29/10/2026 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <time class="date-badge" datetime="2026-10-29">29/10/2026</time>
+                <span class="chapter-index">11</span>
+              </div>
+              <h3 class="timeline-title">Conhecendo Meus Pais</h3>
+              <div class="polaroid-card polaroid-card--tilt-right" role="button" tabindex="0" aria-pressed="false" aria-label="Virar Polaroid: Conhecendo Meus Pais">
+                <div class="polaroid-inner">
+                  <div class="polaroid-face polaroid-front">
+                    <div class="polaroid-frame">
+                      <div class="photo-surface" data-fallback-title="Conhecendo Meus Pais" data-fallback-file="assets/fotos/08-pais.jpg" data-fallback-date="29/10/2026">
+                        <img src="assets/fotos/08-pais.jpg" alt="O dia em que a Júlia conheceu os pais do Pedro em 29/10/2026" loading="lazy" decoding="async" />
+                      </div>
+                      <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar foto: Família" data-lightbox-src="assets/fotos/08-pais.jpg" data-lightbox-date="29/10/2026" data-lightbox-title="Conhecendo Meus Pais" data-lightbox-caption="Um passo especial: o dia em que você conheceu a minha família.">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                      </button>
+                    </div>
+                    <div class="polaroid-chin">
+                      <span class="polaroid-handwriting">Em família • 29/10/26</span>
+                      <span class="polaroid-flip-cue">Toque para virar ↻</span>
+                    </div>
+                  </div>
+                  <div class="polaroid-face polaroid-back">
+                    <div class="polaroid-frame polaroid-frame--art">
+                      <div class="photo-surface" data-fallback-title="Versão ilustrada em breve" data-fallback-file="assets/fotos/08-pais-art.jpg" data-fallback-date="29/10/2026">
+                        <img src="assets/fotos/08-pais-art.jpg" alt="Versão ilustrada: Conhecendo Meus Pais" loading="lazy" decoding="async" />
+                      </div>
+                      <button type="button" class="polaroid-zoom-btn photo-trigger" aria-label="Ampliar ilustração: Família" data-lightbox-src="assets/fotos/08-pais-art.jpg" data-lightbox-date="29/10/2026 • Versão ilustrada" data-lightbox-title="Conhecendo Meus Pais" data-lightbox-caption="Conhecendo minha família — versão ilustrada.">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
+                      </button>
+                    </div>
+                    <div class="polaroid-chin">
+                      <span class="polaroid-handwriting">Versão ilustrada ✨</span>
+                      <span class="polaroid-flip-cue">Voltar à foto ↻</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="timeline-text">
+                Um passo especial: o dia em que você conheceu a minha família.
+              </p>
+            </div>
+          </article>
+
+          <!-- MARCO 12: 18/12/2026 (NOVO — FECHANDO 1 ANO DO ENCONTRO ZERO!) -->
+          <article class="timeline-item reveal">
+            <div class="timeline-node timeline-node--pulse" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <time class="date-badge" datetime="2026-12-18">18/12/2026</time>
+                <span class="chapter-index">12</span>
+              </div>
+              <h3 class="timeline-title">Encontro Zero 2</h3>
+              <button type="button" class="polaroid-bundle" data-pack-id="encontro-zero-2" aria-label="Abrir bundle com 6 fotos do Encontro Zero 2">
+                <span class="bundle-layer bundle-layer--3" aria-hidden="true">
+                  <img src="assets/galeria/encontro-zero-2/03.jpg" alt="" loading="lazy" />
+                </span>
+                <span class="bundle-layer bundle-layer--2" aria-hidden="true">
+                  <img src="assets/galeria/encontro-zero-2/02.jpg" alt="" loading="lazy" />
+                </span>
+                <span class="bundle-top polaroid-face">
+                  <span class="polaroid-frame">
+                    <img src="assets/galeria/encontro-zero-2/01.jpg" alt="Encontro Zero 2 um ano depois em 18/12/2026" style="object-position: center 22%;" loading="lazy" decoding="async" />
+                    <span class="bundle-count-pill">6 fotos • Abrir pack ✨</span>
+                  </span>
+                  <span class="polaroid-chin">
+                    <span class="polaroid-handwriting">Encontro Zero 2 • 18/12/26</span>
+                    <span class="polaroid-flip-cue">Explodir álbum ✦</span>
+                  </span>
+                </span>
+              </button>
+              <p class="timeline-text">
+                Exatamente um ano depois do nosso Encontro Zero — voltando ao clima de Natal, agora com uma história gigante juntos.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- CAPÍTULOS EM BRANCO DE 2027 ("EM BREVE...") -->
+        <div class="future-chapters reveal" aria-labelledby="future-heading">
+          <div class="future-chapters-head">
+            <span class="section-eyebrow">Próximas páginas da nossa história</span>
+            <h3 id="future-heading" class="future-title">Em breve em 2027...</h3>
+            <p class="future-sub">Três Polaroids reservados esperando os próximos capítulos que vamos viver juntos.</p>
+          </div>
+
+          <div class="future-polaroids-grid">
+            <article class="future-polaroid future-polaroid--left">
+              <div class="future-frame">
+                <span class="future-badge">08/03/2027</span>
+                <svg class="future-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                </svg>
+                <span class="future-placeholder-label">Espaço reservado para nossa foto</span>
+              </div>
+              <div class="polaroid-chin">
+                <span class="polaroid-handwriting">Nosso 1º Ano</span>
+                <span class="polaroid-flip-cue">Em breve ✨</span>
+              </div>
+            </article>
+
+            <article class="future-polaroid future-polaroid--center">
+              <div class="future-frame">
+                <span class="future-badge">2027</span>
+                <svg class="future-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2v20"></path>
+                  <path d="M7 7h10"></path>
+                </svg>
+                <span class="future-placeholder-label">Espaço reservado para nossa foto</span>
+              </div>
+              <div class="polaroid-chin">
+                <span class="polaroid-handwriting">Nossa Crisma</span>
+                <span class="polaroid-flip-cue">Em breve ✨</span>
+              </div>
+            </article>
+
+            <article class="future-polaroid future-polaroid--right">
+              <div class="future-frame">
+                <span class="future-badge">2027</span>
+                <svg class="future-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+                </svg>
+                <span class="future-placeholder-label">Espaço reservado para nossa foto</span>
+              </div>
+              <div class="polaroid-chin">
+                <span class="polaroid-handwriting">Nossa Viagem Juntos</span>
+                <span class="polaroid-flip-cue">Em breve ✨</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4.5. PACKS DE POLAROIDS (BUNDLES EXPLOSIVOS)
+         ===================================================================== -->
+    <section class="section packs-section" id="packs-polaroid" aria-labelledby="packs-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Coleções Especiais de 2026</span>
+          <h2 id="packs-heading" class="section-title">Packs de Polaroids</h2>
+          <p class="section-lead">
+            Toque em qualquer maço de Polaroids para explodir o pack na tela e ver cada memória individualmente.
+          </p>
+        </div>
+
+        <!-- Sprite animado: Tirando Selfie -->
+        <div class="pj-sprite-banner pj-sprite-banner--compact reveal" aria-label="Pedro e Júlia tirando selfie em pixel art">
+          <div class="pj-sprite-stage pj-sprite-stage--selfie" data-pj-sprite="selfie" title="Sorriso pra foto!"></div>
+          <span class="pj-sprite-whisper">Cada pack guarda um pedaço do nosso 2026</span>
+        </div>
+
+        <div class="packs-grid">
+          <!-- PACK 1: Fotos Nossas -->
+          <div class="pack-slot reveal">
+            <button type="button" class="polaroid-bundle polaroid-bundle--pack" data-pack-id="pack-casal-feliz" aria-label="Abrir pack Fotos Nossas com 14 fotos">
+              <span class="bundle-layer bundle-layer--3" aria-hidden="true">
+                <img src="assets/galeria/pack-casal-feliz/03.jpg" alt="" loading="lazy" />
+              </span>
+              <span class="bundle-layer bundle-layer--2" aria-hidden="true">
+                <img src="assets/galeria/pack-casal-feliz/02.jpg" alt="" loading="lazy" />
+              </span>
+              <span class="bundle-top polaroid-face">
+                <span class="polaroid-frame polaroid-frame--square">
+                  <img src="assets/galeria/pack-casal-feliz/01.jpg" alt="Capa do pack Fotos Nossas" style="object-position: center 20%;" loading="lazy" decoding="async" />
+                  <span class="bundle-count-pill">14 fotos ✨</span>
+                </span>
+                <span class="polaroid-chin">
+                  <span class="polaroid-handwriting">Fotos Nossas</span>
+                  <span class="polaroid-flip-cue">Abrir pack ✦</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- PACK 2: Comidinhas -->
+          <div class="pack-slot reveal" style="--reveal-delay: 80ms;">
+            <button type="button" class="polaroid-bundle polaroid-bundle--pack" data-pack-id="pack-comidinhas" aria-label="Abrir Pack Comidinhas com 10 fotos">
+              <span class="bundle-layer bundle-layer--3" aria-hidden="true">
+                <img src="assets/galeria/pack-comidinhas/03.jpg" alt="" loading="lazy" />
+              </span>
+              <span class="bundle-layer bundle-layer--2" aria-hidden="true">
+                <img src="assets/galeria/pack-comidinhas/02.jpg" alt="" loading="lazy" />
+              </span>
+              <span class="bundle-top polaroid-face">
+                <span class="polaroid-frame polaroid-frame--square">
+                  <img src="assets/galeria/pack-comidinhas/01.jpg" alt="Capa do Pack Comidinhas" style="object-position: center 45%;" loading="lazy" decoding="async" />
+                  <span class="bundle-count-pill">10 fotos ✨</span>
+                </span>
+                <span class="polaroid-chin">
+                  <span class="polaroid-handwriting">Pack Comidinhas</span>
+                  <span class="polaroid-flip-cue">Abrir pack ✦</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- PACK 3: Idas à Igreja -->
+          <div class="pack-slot reveal" style="--reveal-delay: 140ms;">
+            <button type="button" class="polaroid-bundle polaroid-bundle--pack" data-pack-id="pack-igreja" aria-label="Abrir Pack Idas à Igreja com 5 fotos e 1 vídeo">
+              <span class="bundle-layer bundle-layer--3" aria-hidden="true">
+                <img src="assets/galeria/pack-igreja/03.jpg" alt="" loading="lazy" />
+              </span>
+              <span class="bundle-layer bundle-layer--2" aria-hidden="true">
+                <img src="assets/galeria/pack-igreja/02.jpg" alt="" loading="lazy" />
+              </span>
+              <span class="bundle-top polaroid-face">
+                <span class="polaroid-frame polaroid-frame--square">
+                  <img src="assets/galeria/pack-igreja/01.jpg" alt="Capa do Pack Idas à Igreja" style="object-position: center 22%;" loading="lazy" decoding="async" />
+                  <span class="bundle-count-pill">5 fotos + vídeo ✨</span>
+                </span>
+                <span class="polaroid-chin">
+                  <span class="polaroid-handwriting">Pack Idas à Igreja</span>
+                  <span class="polaroid-flip-cue">Abrir pack ✦</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- PACK 4: Estudos -->
+          <div class="pack-slot reveal" style="--reveal-delay: 200ms;">
+            <button type="button" class="polaroid-bundle polaroid-bundle--pack" data-pack-id="pack-estudos" aria-label="Abrir Pack Estudos com 3 fotos">
+              <span class="bundle-layer bundle-layer--3" aria-hidden="true">
+                <img src="assets/galeria/pack-estudos/03.jpg" alt="" loading="lazy" />
+              </span>
+              <span class="bundle-layer bundle-layer--2" aria-hidden="true">
+                <img src="assets/galeria/pack-estudos/02.jpg" alt="" loading="lazy" />
+              </span>
+              <span class="bundle-top polaroid-face">
+                <span class="polaroid-frame polaroid-frame--square">
+                  <img src="assets/galeria/pack-estudos/01.jpg" alt="Capa do Pack Estudos" style="object-position: center 45%;" loading="lazy" decoding="async" />
+                  <span class="bundle-count-pill">3 fotos ✨</span>
+                </span>
+                <span class="polaroid-chin">
+                  <span class="polaroid-handwriting">Pack Estudos</span>
+                  <span class="polaroid-flip-cue">Abrir pack ✦</span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. NOSSO "WRAPPED 2026" (ESTATÍSTICAS E PIADAS INTERNAS)
+         ===================================================================== -->
+    <section class="section wrapped-section" id="wrapped" aria-labelledby="wrapped-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Nosso resumo do ano</span>
+          <h2 id="wrapped-heading" class="section-title">Nosso "Wrapped 2026"</h2>
+          <p class="section-lead">
+            Nossas manias favoritas, nosso universo e as piadas internas que ninguém mais precisa entender.
+          </p>
+        </div>
+
+        <!-- Bento Grid Assimétrico (Comida Oficial + Universo em Comum) -->
+        <div class="wrapped-bento">
+          <article class="glass-card wrapped-card wrapped-card--food reveal">
+            <div class="wrapped-tag-row">
+              <span class="wrapped-pill pill-emerald">Top #1 do Cardápio</span>
+              <span class="wrapped-emoji" aria-hidden="true">🍣🍝</span>
+            </div>
+            <h3 class="wrapped-card-title">Comida Oficial do Casal</h3>
+            <div class="wrapped-food-body">
+              <div class="wrapped-food-copy">
+                <p class="wrapped-quote">
+                  "Sushi às sextas assistindo algo... <span class="highlight-lilac">(mas ela diria que é o meu macarrão 🍝🍣)</span>"
+                </p>
+                <div class="wrapped-split-stats">
+                  <div class="mini-stat">
+                    <span class="mini-stat-label">Ritual de sexta</span>
+                    <strong>Sushi + série</strong>
+                  </div>
+                  <div class="mini-stat">
+                    <span class="mini-stat-label">Favorito dela</span>
+                    <strong>Macarrão do Pedro</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="pj-sprite-inline pj-sprite-inline--food" data-pj-sprite="comendo" title="Sushi de sexta-feira!"></div>
+            </div>
+          </article>
+
+          <article class="glass-card wrapped-card wrapped-card--marvel reveal" style="--reveal-delay: 100ms;">
+            <div class="wrapped-tag-row">
+              <span class="wrapped-pill pill-lilac">Multiverso Favorito</span>
+              <span class="wrapped-emoji" aria-hidden="true">🦸‍♂️🦸‍♀️</span>
+            </div>
+            <h3 class="wrapped-card-title">Universo em Comum</h3>
+            <p class="wrapped-quote">
+              "Fãs declarados da Marvel 🦸‍♂️🦸‍♀️"
+            </p>
+            <p class="wrapped-subtext">
+              Maratonas, teorias e cenas pós-crédito — sempre na melhor companhia do universo.
+            </p>
+          </article>
+        </div>
+
+        <!-- Mural de Piadas Internas (Cards interativos com flip ao clicar/tocar) -->
+        <div class="jokes-block reveal">
+          <div class="jokes-header jokes-header--with-sprite">
+            <div class="jokes-header-copy">
+              <h3 class="jokes-title">Mural de Piadas Internas</h3>
+              <span class="jokes-hint">Toque ou clique nos cards para virar</span>
+            </div>
+            <div class="pj-sprite-inline pj-sprite-inline--icecream" data-pj-sprite="sorvete" title="Tomando um sorvetinho!"></div>
+          </div>
+
+          <div class="jokes-grid">
+            <!-- PIADA 1: 2 pontos -->
+            <button type="button" class="joke-card" aria-pressed="false">
+              <span class="joke-card-inner">
+                <span class="joke-face joke-front">
+                  <span class="joke-badge">Interna #01</span>
+                  <span class="joke-label">"2 pontos"</span>
+                  <span class="joke-tap-cue">Virar card ↻</span>
+                </span>
+                <span class="joke-face joke-back">
+                  <span class="joke-back-kicker">2 pontos</span>
+                  <span class="joke-back-text">Adoro nossas apostas</span>
+                </span>
+              </span>
+            </button>
+
+            <!-- PIADA 2: Cabeção -->
+            <button type="button" class="joke-card" aria-pressed="false">
+              <span class="joke-card-inner">
+                <span class="joke-face joke-front">
+                  <span class="joke-badge">Interna #02</span>
+                  <span class="joke-label">"Cabeção"</span>
+                  <span class="joke-tap-cue">Virar card ↻</span>
+                </span>
+                <span class="joke-face joke-back">
+                  <span class="joke-back-kicker">Cabeção</span>
+                  <span class="joke-back-text">A piada clássica dela me chamando de cabeça grande</span>
+                </span>
+              </span>
+            </button>
+
+            <!-- PIADA 3: Creusa -->
+            <button type="button" class="joke-card" aria-pressed="false">
+              <span class="joke-card-inner">
+                <span class="joke-face joke-front">
+                  <span class="joke-badge">Interna #03</span>
+                  <span class="joke-label">"Creusa"</span>
+                  <span class="joke-tap-cue">Virar card ↻</span>
+                </span>
+                <span class="joke-face joke-back">
+                  <span class="joke-back-kicker">Creusa</span>
+                  <span class="joke-back-text">O que eu te chamo quando você tá com fogo</span>
+                </span>
+              </span>
+            </button>
+
+            <!-- PIADA 4: Tomando um sorvetinho -->
+            <button type="button" class="joke-card" aria-pressed="false">
+              <span class="joke-card-inner">
+                <span class="joke-face joke-front">
+                  <span class="joke-badge">Interna #04</span>
+                  <span class="joke-label">"Tomando um sorvetinho"</span>
+                  <span class="joke-tap-cue">Virar card ↻</span>
+                </span>
+                <span class="joke-face joke-back">
+                  <span class="joke-back-kicker">Tomando um sorvetinho</span>
+                  <span class="joke-back-text">Ansioso pela minha carta</span>
+                </span>
+              </span>
+            </button>
+
+            <!-- PIADA 5: A baba do Thiago -->
+            <button type="button" class="joke-card" aria-pressed="false">
+              <span class="joke-card-inner">
+                <span class="joke-face joke-front">
+                  <span class="joke-badge">Interna #05</span>
+                  <span class="joke-label">"A baba do Thiago"</span>
+                  <span class="joke-tap-cue">Virar card ↻</span>
+                </span>
+                <span class="joke-face joke-back">
+                  <span class="joke-back-kicker">A baba do Thiago</span>
+                  <span class="joke-back-text">Calafrios</span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5.5. O CÉU DAQUELA NOITE (MAPA DO CÉU — 08/03/2026)
+         ===================================================================== -->
+    <section class="section sky-section" id="ceu-daquela-noite" aria-labelledby="sky-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">O céu do nosso "Sim"</span>
+          <h2 id="sky-heading" class="section-title">Como estava o céu no dia em que te pedi em namoro</h2>
+          <p class="section-lead">
+            08 de março de 2026 — o céu exato da noite em que viramos nós dois.
+          </p>
+        </div>
+
+        <div class="sky-layout sky-layout--centered">
+          <!-- Mapa do Céu em Destaque -->
+          <div class="glass-card starmap-card reveal">
+            <div class="starmap-stage">
+              <span class="compass-mark compass-n" aria-hidden="true">N</span>
+              <span class="compass-mark compass-e" aria-hidden="true">L</span>
+              <span class="compass-mark compass-s" aria-hidden="true">S</span>
+              <span class="compass-mark compass-w" aria-hidden="true">O</span>
+              <canvas id="starMapCanvas" class="starmap-canvas" width="560" height="560" aria-label="Mapa do céu na noite de 08 de março de 2026"></canvas>
+            </div>
+
+            <div class="starmap-footer">
+              <div class="starmap-coords">
+                <strong>08 de março de 2026 • Noite</strong>
+                <!-- EDITE A CIDADE E HORÁRIO DO PEDIDO AQUI -->
+                <span id="skyLocationLabel">Sob esse exato céu, a gente disse sim.</span>
+              </div>
+              <button type="button" class="sky-toggle-btn" id="toggleConstellationsBtn" aria-pressed="false">
+                Mostrar linhas do céu
+              </button>
+            </div>
+
+            <!-- Sprite animado: Dormindo Juntos sob as estrelas -->
+            <div class="pj-sprite-sleep-row">
+              <div class="pj-sprite-inline pj-sprite-inline--sleep" data-pj-sprite="dormindo" title="Cochilo quentinho sob as estrelas"></div>
+              <span class="pj-sprite-whisper">Debaixo desse céu, nosso cantinho preferido no mundo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5.6. QUIZ DA NOSSA HISTÓRIA & ROLETA DE ENCONTROS (ESTILO LOVEPANDA)
+         ===================================================================== -->
+    <section class="section interactive-section" id="jogos" aria-labelledby="games-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Interaja com 2026 &amp; 2027</span>
+          <h2 id="games-heading" class="section-title">Quiz &amp; Roleta de Encontros</h2>
+          <p class="section-lead">
+            Teste sua memória sobre a nossa história e gire a roleta para sortear o nosso próximo date.
+          </p>
+        </div>
+
+        <div class="games-grid">
+          <!-- QUIZ INTERATIVO DO CASAL -->
+          <article class="glass-card quiz-card reveal" aria-labelledby="quiz-title">
+            <div class="quiz-header">
+              <div>
+                <span class="wrapped-pill pill-emerald">Quiz do Casal</span>
+                <h3 id="quiz-title" class="game-title">Quanto você lembra de 2026?</h3>
+              </div>
+              <span class="quiz-progress-pill" id="quizStepBadge">1 / 6</span>
+            </div>
+
+            <div id="quizBody" class="quiz-body">
+              <p class="quiz-question" id="quizQuestion"></p>
+              <div class="quiz-options" id="quizOptions"></div>
+              <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+              <div class="quiz-actions">
+                <button type="button" class="btn-secondary" id="quizNextBtn" hidden>Próxima pergunta →</button>
+              </div>
+            </div>
+
+            <div id="quizResult" class="quiz-result" hidden>
+              <span class="quiz-score-ring" id="quizScoreText">4/4</span>
+              <h4 class="quiz-result-title" id="quizResultTitle"></h4>
+              <p class="quiz-result-desc" id="quizResultDesc"></p>
+              <button type="button" class="btn-secondary" id="quizRestartBtn">Jogar novamente</button>
+            </div>
+          </article>
+
+          <!-- ROLETA DE ENCONTROS 2027 -->
+          <article class="glass-card wheel-card reveal" style="--reveal-delay: 110ms;" aria-labelledby="wheel-title">
+            <div class="wheel-header">
+              <span class="wrapped-pill pill-lilac">Roleta de Encontros</span>
+              <h3 id="wheel-title" class="game-title">Qual vai ser o nosso próximo date?</h3>
+            </div>
+
+            <div class="wheel-stage">
+              <div class="wheel-pointer" aria-hidden="true"></div>
+              <canvas id="dateWheelCanvas" class="wheel-canvas" width="320" height="320" aria-label="Roleta interativa de encontros"></canvas>
+            </div>
+
+            <div class="wheel-controls">
+              <button type="button" class="btn-primary btn-wheel" id="spinWheelBtn">
+                <span>Girar a roleta</span>
+              </button>
+              <div class="wheel-result" id="wheelResult" role="status" aria-live="polite">
+                Toque no botão para sortear um encontro especial!
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5.7. VALES / CUPONS DO AMOR (RESGATÁVEIS PELA JÚLIA)
+         ===================================================================== -->
+    <section class="section coupons-section" id="vales" aria-labelledby="coupons-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Presentes para usar quando quiser</span>
+          <h2 id="coupons-heading" class="section-title">Vales &amp; Cupons do Amor</h2>
+          <p class="section-lead">
+            Toque em qualquer cupom para resgatar — válidos por tempo indeterminado com o Pedro.
+          </p>
+        </div>
+
+        <!-- Sprite animado: Cozinhando o Macarrão do Pedro -->
+        <div class="pj-sprite-banner pj-sprite-banner--compact reveal" aria-label="Pedro cozinhando macarrão para a Júlia em pixel art">
+          <div class="pj-sprite-stage pj-sprite-stage--pasta" data-pj-sprite="cozinhando" title="Macarrão do Pedro saindo quentinho!"></div>
+          <span class="pj-sprite-whisper">Chef oficial pronto para quando você resgatar o Vale #01</span>
+        </div>
+
+        <div class="coupons-grid" id="couponsGrid">
+          <!-- EDITE OS VALES AQUI SE QUISER -->
+          <article class="glass-card coupon-card reveal" data-coupon-id="macarrao">
+            <div class="coupon-top">
+              <span class="coupon-code">VALE #01</span>
+              <span class="coupon-emoji" aria-hidden="true">🍝</span>
+            </div>
+            <h3 class="coupon-title">Macarrão do Pedro</h3>
+            <p class="coupon-desc">Jantar especial preparado com calma pelo chef oficial dela (sem lavar a louça).</p>
+            <button type="button" class="coupon-btn" data-coupon-btn>Resgatar vale</button>
+          </article>
+
+          <article class="glass-card coupon-card reveal" style="--reveal-delay: 70ms;" data-coupon-id="sushi-sexta">
+            <div class="coupon-top">
+              <span class="coupon-code">VALE #02</span>
+              <span class="coupon-emoji" aria-hidden="true">🍣</span>
+            </div>
+            <h3 class="coupon-title">Sushi de Sexta + Escolha do Filme</h3>
+            <p class="coupon-desc">Direito absoluto de escolher o pedido de sushi e o que vamos assistir sem direito a veto.</p>
+            <button type="button" class="coupon-btn" data-coupon-btn>Resgatar vale</button>
+          </article>
+
+          <article class="glass-card coupon-card reveal" style="--reveal-delay: 140ms;" data-coupon-id="carinho">
+            <div class="coupon-top">
+              <span class="coupon-code">VALE #03</span>
+              <span class="coupon-emoji" aria-hidden="true">✨</span>
+            </div>
+            <h3 class="coupon-title">Sessão de Carinho</h3>
+            <p class="coupon-desc">Para aquele dia cansativo em que tudo o que você precisa é colo, cafuné e descanso.</p>
+            <button type="button" class="coupon-btn" data-coupon-btn>Resgatar vale</button>
+          </article>
+
+          <article class="glass-card coupon-card reveal" style="--reveal-delay: 210ms;" data-coupon-id="passeio-centenario-orla">
+            <div class="coupon-top">
+              <span class="coupon-code">VALE #04</span>
+              <span class="coupon-emoji" aria-hidden="true">🎟️</span>
+            </div>
+            <h3 class="coupon-title">Passeio na Centenário ou Orla</h3>
+            <p class="coupon-desc">Você escolhe entre passear na Centenário ou na Orla — eu topo na hora.</p>
+            <button type="button" class="coupon-btn" data-coupon-btn>Resgatar vale</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5.8. PLANOS & HOBBIES PARA 2027 + MINI-PLAYLIST DE 2026
+         ===================================================================== -->
+    <section class="section extras-section" id="planos-e-playlist" aria-labelledby="extras-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">O que vem por aí &amp; nossa trilha</span>
+          <h2 id="extras-heading" class="section-title">Planos para 2027 &amp; Playlist 2026</h2>
+          <p class="section-lead">
+            Nossas metas para viver juntos no próximo ano e as músicas que marcaram o nosso 2026.
+          </p>
+        </div>
+
+        <div class="extras-grid">
+          <!-- LISTA DE PLANOS & HOBBIES PARA 2027 -->
+          <article class="glass-card plans-card reveal" aria-labelledby="plans-title">
+            <div class="plans-header">
+              <div>
+                <span class="wrapped-pill pill-emerald">Checklist 2027</span>
+                <h3 id="plans-title" class="game-title">Planos &amp; Hobbies Juntos</h3>
+              </div>
+              <span class="plans-count" id="plansCount">0 / 7</span>
+            </div>
+
+            <div class="progress-track plans-progress">
+              <div class="progress-fill" id="plansProgressBar" style="width: 0%;"></div>
+            </div>
+
+            <!-- EDITE OS PLANOS E HOBBIES AQUI -->
+            <ul class="plans-list" id="plansList">
+              <li>
+                <label class="plan-item">
+                  <input type="checkbox" data-plan-id="plan-crismar" />
+                  <span class="plan-check" aria-hidden="true"></span>
+                  <span class="plan-text">Nos crismar</span>
+                </label>
+              </li>
+              <li>
+                <label class="plan-item">
+                  <input type="checkbox" data-plan-id="plan-viagens" />
+                  <span class="plan-check" aria-hidden="true"></span>
+                  <span class="plan-text">Fazer viagens juntos</span>
+                </label>
+              </li>
+              <li>
+                <label class="plan-item">
+                  <input type="checkbox" data-plan-id="plan-ler" />
+                  <span class="plan-check" aria-hidden="true"></span>
+                  <span class="plan-text">Ler mais</span>
+                </label>
+              </li>
+              <li>
+                <label class="plan-item">
+                  <input type="checkbox" data-plan-id="plan-politica-filosofia" />
+                  <span class="plan-check" aria-hidden="true"></span>
+                  <span class="plan-text">Aprender sobre política e filosofia</span>
+                </label>
+              </li>
+              <li>
+                <label class="plan-item">
+                  <input type="checkbox" data-plan-id="plan-alemao" />
+                  <span class="plan-check" aria-hidden="true"></span>
+                  <span class="plan-text">Estudar alemão</span>
+                </label>
+              </li>
+              <li>
+                <label class="plan-item">
+                  <input type="checkbox" data-plan-id="plan-estudar" />
+                  <span class="plan-check" aria-hidden="true"></span>
+                  <span class="plan-text">Estudar com mais constância</span>
+                </label>
+              </li>
+              <li>
+                <label class="plan-item">
+                  <input type="checkbox" data-plan-id="plan-treinar" />
+                  <span class="plan-check" aria-hidden="true"></span>
+                  <span class="plan-text">Treinar mais disciplinadamente</span>
+                </label>
+              </li>
+            </ul>
+
+            <!-- Sprite animado: Malhando Juntos -->
+            <div class="pj-sprite-plans-row">
+              <div class="pj-sprite-inline pj-sprite-inline--workout" data-pj-sprite="malhando" title="Foco nos treinos de 2027!"></div>
+              <div class="pj-sprite-plans-note">
+                <strong>Meta 2027 ativada</strong>
+                <span>Treinando juntos, um halter de cada vez!</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- MINI-PLAYLIST DE 2026 -->
+          <article class="glass-card playlist-card reveal" style="--reveal-delay: 100ms;" aria-labelledby="playlist-title">
+            <div class="playlist-header">
+              <span class="wrapped-pill pill-lilac">Trilha Sonora</span>
+              <h3 id="playlist-title" class="game-title">Mini-Playlist de 2026</h3>
+              <p class="playlist-sub">As músicas que vão sempre lembrar a gente deste ano.</p>
+            </div>
+
+            <!-- EDITE AS MÚSICAS DA PLAYLIST AQUI -->
+            <ol class="tracklist">
+              <li class="track-row track-row--featured">
+                <span class="track-num">01</span>
+                <div class="track-meta">
+                  <strong>Dracula</strong>
+                  <span>Tame Impala • Música tema da retrospectiva</span>
+                </div>
+                <button type="button" class="track-action-btn" id="playlistDraculaBtn" aria-label="Tocar ou pausar Dracula">
+                  Tocar
+                </button>
+              </li>
+
+              <li class="track-row">
+                <span class="track-num">02</span>
+                <div class="track-meta">
+                  <strong>Everywhere</strong>
+                  <span>Fleetwood Mac • A música que ela está viciada atualmente</span>
+                </div>
+                <a class="track-action-btn" href="https://open.spotify.com/track/254bXAqt3zP6P50BdQvEsq" target="_blank" rel="noopener noreferrer">
+                  Spotify ↗
+                </a>
+              </li>
+
+              <li class="track-row">
+                <span class="track-num">03</span>
+                <div class="track-meta">
+                  <strong>I'm Still Standing</strong>
+                  <span>Elton John • Em referência ao ano difícil que vencemos</span>
+                </div>
+                <a class="track-action-btn" href="https://open.spotify.com/track/1jDJFeK9x3OZboIAHsY9k2" target="_blank" rel="noopener noreferrer">
+                  Spotify ↗
+                </a>
+              </li>
+
+              <li class="track-row">
+                <span class="track-num">04</span>
+                <div class="track-meta">
+                  <strong>I Will Always Love You</strong>
+                  <span>Whitney Houston • Para dizer que eu vou sempre te amar</span>
+                </div>
+                <a class="track-action-btn" href="https://open.spotify.com/track/4eHbdreAnSOrDDsFfc4Fpm" target="_blank" rel="noopener noreferrer">
+                  Spotify ↗
+                </a>
+              </li>
+            </ol>
+
+            <!-- Sprite animado: Dançando ao som de Dracula -->
+            <div class="pj-sprite-plans-row pj-sprite-playlist-row">
+              <div class="pj-sprite-inline pj-sprite-inline--dance" data-pj-sprite="dancando" title="Dançando juntinhos!"></div>
+              <div class="pj-sprite-plans-note">
+                <strong class="pj-note-lilac">Aumenta o som</strong>
+                <span>Dançando juntos na nossa trilha sonora de 2026!</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CARTA FINAL & AÇÃO INTERATIVA
+         ===================================================================== -->
+    <section class="section letter-section" id="carta" aria-labelledby="letter-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Para encerrar 2026</span>
+          <h2 id="letter-heading" class="section-title">Uma carta para você</h2>
+        </div>
+
+        <!-- Bloco estilo envelope / cartão iluminado -->
+        <div class="envelope-stage reveal" id="envelopeStage">
+          <!-- Capa fechada do envelope (desaparece suavemente ao abrir) -->
+          <div class="envelope-cover glass-card" id="envelopeCover">
+            <div class="envelope-flap" aria-hidden="true"></div>
+            <div class="envelope-body">
+              <span class="envelope-to">De: Pedro &nbsp;•&nbsp; Para: Júlia</span>
+              <p class="envelope-teaser">Guardei algumas palavras para o final da nossa retrospectiva.</p>
+              <button type="button" class="wax-seal-btn" id="openLetterBtn" aria-expanded="false" aria-controls="letterPaper">
+                <span class="wax-seal-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                  </svg>
+                </span>
+                <span>Abrir carta</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Cartão iluminado com a carta (fácil de editar abaixo!) -->
+          <article class="letter-paper glass-card" id="letterPaper" hidden>
+            <div class="letter-glow" aria-hidden="true"></div>
+            <div class="letter-header">
+              <span class="letter-date">Dezembro de 2026</span>
+              <button type="button" class="letter-close-btn" id="closeLetterBtn" aria-label="Fechar envelope">
+                Fechar envelope
+              </button>
+            </div>
+
+            <!-- ===============================================================
+                 CARTA ROMÂNTICA DO PEDRO PARA A JÚLIA
+                 =============================================================== -->
+            <div class="letter-content">
+              <p class="letter-salutation">Meu amor, Júlia,</p>
+
+              <p>
+                Quero começar dizendo que esse foi um ano muito importante para mim, e eu queria muito deixar claro o quanto você foi importante para mim nele. Ao longo desse ano, você passou a fazer parte de muitos aspectos da minha vida. Ultimamente, toda vez que eu penso em alguma coisa, você está relacionada a ela: preciso viajar para algum lugar, a Júlia vai comigo; quero comprar uma coisa, será que a Júlia gostaria disso aqui também? Eu tento incluir sempre você na minha vida.
+              </p>
+
+              <p>
+                E eu queria muito agradecer o tanto que você deixou eu fazer parte da sua vida. Eu conheci seus pais, você conheceu os meus, a gente conheceu a família um do outro — mesmo que eu tenha conhecido muito mais a sua do que você a minha, né? Mesmo assim, foi um ano muito importante para mim: a gente se conhecendo, tendo nossas brigas e nossos desentendimentos, mas as nossas pequenas brigas também foram um passo muito importante para a gente. Eu até queria ter algumas fotos delas também. Infelizmente não dá para tirar foto dos momentos ruins, mas eu queria ter, porque eles realmente são um passo importante.
+              </p>
+
+              <p>
+                Você vai dizer que eu fiz esse texto todo com IA, mas eu não fiz — veio do meu coração, tá bom? E eu queria deixar muito claro para você, com esse pequeno presentinho aqui que eu fiz, o quanto você fez parte da minha vida nesse ano e o quanto você importa para mim.
+              </p>
+
+              <p>
+                Eu te amo muito, meu amor. Estou muito ansioso para receber minha cartinha também quando eu terminar aquela quest, e agradeço muito o esforço que você fez por ela — mesmo eu tendo pisado na bola várias vezes por causa dela. Eu quero que você saiba que encheu meu coração de alegria quando você fez a quest para mim e quando você me deu a oportunidade de continuar mesmo quando eu desisti. Isso vale muito para mim — e por não ter desistido da gente mesmo quando você teve a chance.
+              </p>
+
+              <p>
+                Eu quero que você saiba que eu quero muito continuar nosso ano de 2027 juntos, e muitos outros depois dele também.
+              </p>
+
+              <p class="letter-closing">
+                Te amo, minha gatinha,<br />
+                <strong class="letter-signature">Pedro</strong>
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Botão interativo de abraço / corações + Sprite Abraço Apertado -->
+        <div class="hug-action reveal">
+          <div class="pj-sprite-hug-wrap">
+            <div class="pj-sprite-inline pj-sprite-inline--hug" data-pj-sprite="abraco" id="hugSpriteStage" title="Abraço apertado!"></div>
+          </div>
+          <button type="button" class="btn-hug" id="sendHugBtn">
+            <svg class="hug-heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+            </svg>
+            <span>Enviar um abraço</span>
+          </button>
+          <p class="hug-feedback" id="hugFeedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       RODAPÉ
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-hearts" aria-hidden="true">
+        <span class="dot dot-emerald"></span>
+        <span class="dot dot-lilac"></span>
+      </div>
+      <p class="footer-text">Feito com carinho por Pedro para Júlia • 2026</p>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       2. PLAYER DE TRILHA SONORA FLUTUANTE / FIXO (ESTILO SPOTIFY)
+       ======================================================================= -->
+  <aside class="music-player" id="musicPlayer" aria-label="Player de trilha sonora">
+    <audio id="bgAudio" src="assets/audio/dracula.mp3" preload="metadata" loop></audio>
+
+    <div class="player-main">
+      <!-- Mini Disco de Vinil girando com a capa de vocês -->
+      <div class="player-vinyl" aria-hidden="true">
+        <img src="assets/fotos/00-capa.jpg" alt="" class="vinyl-label" />
+        <span class="vinyl-spindle"></span>
+      </div>
+
+      <!-- Botão Play / Pause -->
+      <button type="button" class="player-play-btn" id="playPauseBtn" aria-label="Tocar Dracula de Tame Impala">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="7 4 20 12 7 20 7 4"></polygon>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </svg>
+      </button>
+
+      <!-- Info da faixa + barra de progresso -->
+      <div class="player-info">
+        <div class="player-top-row">
+          <div class="player-track">
+            <strong class="track-title">Dracula</strong>
+            <span class="track-artist">Tame Impala</span>
+          </div>
+
+          <!-- Ondas sonoras animadas -->
+          <div class="sound-waves" id="soundWaves" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="player-progress-row">
+          <span class="player-time" id="currentTime">0:00</span>
+          <input
+            type="range"
+            id="audioSeek"
+            class="player-seek"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Progresso da música"
+          />
+          <span class="player-time" id="durationTime">0:00</span>
+        </div>
+
+        <!-- Mensagem discreta se o arquivo MP3 ainda não estiver na pasta -->
+        <p class="player-status" id="playerStatus" hidden></p>
+      </div>
+
+      <!-- Link discreto para Spotify -->
+      <a
+        class="spotify-link"
+        href="https://open.spotify.com/search/Dracula%20Tame%20Impala"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Abrir Dracula — Tame Impala no Spotify"
+        aria-label="Abrir no Spotify"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.59 14.42a.62.62 0 0 1-.85.2c-2.34-1.43-5.28-1.75-8.75-.96a.62.62 0 0 1-.27-1.21c3.8-.87 7.05-.5 9.67 1.11.29.18.38.56.2.86Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.68-1.65-6.77-2.12-9.94-1.16a.78.78 0 1 1-.45-1.5c3.62-1.1 8.12-.57 11.2 1.33.36.22.48.7.26 1.07Zm.11-2.84c-3.21-1.9-8.52-2.08-11.58-1.15a.93.93 0 0 1-.54-1.79c3.52-1.07 9.38-.86 13.07 1.33a.93.93 0 0 1-.95 1.61Z"></path>
+        </svg>
+        <span class="spotify-label">Abrir no Spotify</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- =======================================================================
+       MODAL EXPLOSIVO DE PACKS DE POLAROIDS
+       ======================================================================= -->
+  <div class="pack-modal" id="packModal" role="dialog" aria-modal="true" aria-labelledby="packModalTitle" hidden>
+    <div class="pack-modal-backdrop" id="packModalBackdrop"></div>
+    <div class="pack-modal-sheet">
+      <header class="pack-modal-header">
+        <div>
+          <span class="pack-modal-eyebrow" id="packModalEyebrow">Pack de Polaroids</span>
+          <h3 class="pack-modal-title" id="packModalTitle">Pack</h3>
+          <p class="pack-modal-subtitle" id="packModalSubtitle"></p>
+        </div>
+        <button type="button" class="pack-modal-close" id="packModalClose" aria-label="Fechar pack de fotos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </header>
+      <div class="pack-burst-grid" id="packBurstGrid"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       LIGHTBOX PARA AMPLIAR FOTOS E VÍDEOS
+       ======================================================================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar foto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+      </button>
+
+      <figure class="lightbox-figure">
+        <div class="lightbox-media" id="lightboxMedia">
+          <img id="lightboxImg" src="" alt="" />
+          <video id="lightboxVideo" controls playsinline preload="metadata" hidden></video>
+        </div>
+        <figcaption class="lightbox-caption">
+          <span class="lightbox-date" id="lightboxDate"></span>
+          <h3 class="lightbox-title" id="lightboxTitle"></h3>
+          <p class="lightbox-text" id="lightboxText"></p>
+        </figcaption>
+      </figure>
+
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Próxima foto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="pixel-sprites.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

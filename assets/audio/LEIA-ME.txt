@@ -1,0 +1,5 @@
+Coloque aqui o arquivo de áudio da trilha sonora com o nome exato:
+
+- dracula.mp3   (Dracula — Tame Impala)
+
+Caso o arquivo não esteja nesta pasta, o player flutuante no site continua funcionando visualmente e oferece um botão discreto "Abrir no Spotify" como alternativa.

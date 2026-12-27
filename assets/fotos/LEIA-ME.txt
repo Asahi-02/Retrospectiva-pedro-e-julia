@@ -1,0 +1,14 @@
+Coloque aqui as fotos da retrospectiva com exatamente estes nomes de arquivo:
+
+- 00-capa.jpg                -> Foto principal da Capa (Hero)
+- 01-encontro-zero.jpg       -> 18/12/2025 — Encontro Zero
+- 02-primeiro-beijo.jpg      -> 18/01/2026 — Primeiro Encontro & Primeiro Beijo
+- 03-namoro.jpg              -> 08/03/2026 — O Sim (Início do Namoro)
+- 04-op1.jpg                 -> 31/03/2026 — Virada de Estudos de OP1
+- 05-proteq.jpg              -> 14/05/2026 — Cerimônia de Posse da PROTEQ (Foto favorita)
+- 06-aniversario-rex.jpg     -> 31/07/2026 — Aniversário da Júlia
+- 07-hobbies.jpg             -> 12/08/2026 — Date de Planejamento de Hobbies
+- 08-pais.jpg                -> 29/10/2026 — Conhecendo Meus Pais
+
+Dica: fotos em formato .jpg ou .jpeg otimizadas (até ~1.5 MB cada) carregam muito rápido no celular e no GitHub Pages.
+Caso alguma foto ainda não esteja nesta pasta, o site exibe automaticamente um placeholder estilizado sem quebrar o layout.
